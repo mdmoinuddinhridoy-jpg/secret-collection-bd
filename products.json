@@ -3005,5 +3005,175 @@
       "Care": "Hand wash cold, line dry"
     },
     "active": true
+  },
+  {
+    "id": "P02",
+    "name": "Gold Pearl & Sequin Lattice Midi Dress",
+    "category": "Party Wear",
+    "price": 8999,
+    "oldPrice": null,
+    "image": "63.jpg",
+    "images": [
+      "63.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Gold"
+    ],
+    "description": "A head-turning gold midi covered in pearl beads and sequins in a lattice pattern. Square neckline, thin straps and a body-hugging fit that falls just below the knee. Made for New Year nights, weddings and evening parties.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Pearl & sequin embellished mesh",
+      "Care": "Dry clean or gentle hand wash cold, do not wring",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
+  },
+  {
+    "id": "P03",
+    "name": "Red Lace Corset Mini Dress",
+    "category": "Party Wear",
+    "price": 7999,
+    "oldPrice": null,
+    "image": "64.jpg",
+    "images": [
+      "64.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Red"
+    ],
+    "description": "A bold red lace mini with a sweetheart neckline, structured corset-style bust and seam panels that shape the waist. Spaghetti straps and lace over a nude base. Perfect for parties, date nights and celebrations.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Floral lace with nude lining",
+      "Care": "Hand wash cold, dry flat in shade",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
+  },
+  {
+    "id": "P04",
+    "name": "Black Sequin Halter Maxi Gown",
+    "category": "Party Wear",
+    "price": 12999,
+    "oldPrice": null,
+    "image": "65.jpg",
+    "images": [
+      "65.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "description": "A floor-length black sequin gown with a plunging V halter neckline and a pleated satin waistband that defines the waist. Sleek column fit for galas, receptions and formal evenings.",
+    "badge": "New",
+    "details": {
+      "Fabric": "All-over sequin with satin waistband",
+      "Care": "Dry clean recommended",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
+  },
+  {
+    "id": "P05",
+    "name": "Gold Beaded Diamond Mini Dress",
+    "category": "Party Wear",
+    "price": 8999,
+    "oldPrice": null,
+    "image": "66.jpg",
+    "images": [
+      "66.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Gold"
+    ],
+    "description": "A sparkling gold mini dress with a diamond-pattern of beads and sequins, a straight neckline and thin straps, finished with beaded side trims. Fitted and short for a glamorous party look.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Beaded & sequin embellished mesh",
+      "Care": "Dry clean or gentle hand wash cold, do not wring",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
+  },
+  {
+    "id": "P06",
+    "name": "Champagne Metallic Halter Cutout Maxi Set",
+    "category": "Party Wear",
+    "price": 7999,
+    "oldPrice": null,
+    "image": "67.jpg",
+    "images": [
+      "67.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Gold"
+    ],
+    "description": "A champagne metallic look with a halter neck top, criss-cross neck straps, cutout waist detail with gold hardware and a fitted maxi skirt. Elegant and modern for evening parties and receptions.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Metallic foil stretch fabric",
+      "Care": "Hand wash cold, do not iron the foil",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
   }
 ]
