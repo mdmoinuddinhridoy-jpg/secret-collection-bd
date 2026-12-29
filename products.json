@@ -3248,5 +3248,42 @@
       "Stock": "10 per size (S to 4XL)"
     },
     "active": true
+  },
+  {
+    "id": "P09",
+    "name": "Gold Sequin Off-Shoulder Cowl Mini Dress",
+    "category": "Party Wear",
+    "price": 8999,
+    "oldPrice": null,
+    "image": "70.jpg",
+    "images": [
+      "70.jpg",
+      "70-1.jpg",
+      "70-2.jpg",
+      "70-3.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Gold"
+    ],
+    "description": "A shimmering gold sequin knit mini dress with a draped cowl neckline and off-shoulder sleeves. Bodycon fit with a back zip, made to sparkle at New Year parties, receptions and night outs.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Sequin knit mesh with lining",
+      "Care": "Hand wash cold, dry flat in shade",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
   }
 ]
