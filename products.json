@@ -2981,8 +2981,7 @@
       "XL",
       "XXL",
       "3XL",
-      "4XL",
-      "5XL"
+      "4XL"
     ],
     "colors": [
       "Black",
@@ -3002,7 +3001,8 @@
     "badge": "New",
     "details": {
       "Fabric": "Sheer floral lace blend",
-      "Care": "Hand wash cold, line dry"
+      "Care": "Hand wash cold, line dry",
+      "Stock": "10 per size (S to 4XL)"
     },
     "active": true
   },
