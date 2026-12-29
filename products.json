@@ -3213,5 +3213,40 @@
       "Stock": "10 per size (S to 4XL)"
     },
     "active": true
+  },
+  {
+    "id": "P08",
+    "name": "Black Lace Corset & Satin Train Skirt Set",
+    "category": "Party Wear",
+    "price": 12999,
+    "oldPrice": null,
+    "image": "69.jpg",
+    "images": [
+      "69.jpg",
+      "69-1.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "description": "A two-piece black party set: a strapless corset top with sheer lace panels and boning, paired with a satin mini skirt that sweeps into a long floor-length train at the back. Dramatic and elegant for New Year nights, receptions and evening events.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Lace and mesh corset, satin skirt",
+      "Care": "Hand wash cold, dry flat in shade",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
   }
 ]
