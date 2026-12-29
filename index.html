@@ -51,8 +51,12 @@
     .img-ph { background: linear-gradient(145deg,#F6E6E3 0%,#EFD3CE 50%,#E3B8B1 100%); }
     .card-img img { transition: transform 1.1s cubic-bezier(.19,1,.22,1), opacity .6s ease; }
     .card-img .img-alt { opacity: 0; }
-    .group:hover .card-img img.img-main { transform: scale(1.07); }
-    .group:hover .card-img .img-alt { opacity: 1; transform: scale(1.03); }
+    /* Photo swap and zoom only on computers with a mouse. On phones a tap used to leave the card half-faded. */
+    @media (hover: hover) and (pointer: fine) {
+      .group:hover .card-img img.img-main { transform: scale(1.07); }
+      .group:hover .card-img .img-alt { opacity: 1; transform: scale(1.03); }
+    }
+    @media not ((hover: hover) and (pointer: fine)) { .card-img .img-alt { display: none; } }
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.19,1,.22,1); }
     .reveal.in { opacity: 1; transform: none; }
     .nav-link { position: relative; }
@@ -1060,9 +1064,9 @@
     const alt = p.hoverImage || (p.images && p.images[1]) || '';   // 2nd photo shows on hover
     const out = allSoldOut(p), avail = p.sizes.filter(s => !(p.soldOut || []).includes(s)), rv = reviewStats(p.id);
     return `
-    <article class="group flex flex-col reveal" data-pid="${esc(p.id)}">
+    <article class="group flex flex-col" data-pid="${esc(p.id)}">
       <div class="card-img relative aspect-[3/4] overflow-hidden img-ph mb-4 cursor-pointer" data-open="${esc(p.id)}">
-        <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="img-main absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
+        <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" class="img-main absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />
         ${alt ? `<img src="${esc(alt)}" alt="" loading="lazy" class="img-alt absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />` : ''}
         ${out ? `<span class="absolute top-3 left-3 bg-noir text-white text-[10px] tracking-[.18em] uppercase px-3 py-1">Sold Out</span>` : p.badge ? `<span class="absolute top-3 left-3 bg-white text-noir text-[10px] tracking-[.18em] uppercase px-3 py-1">${esc(p.badge)}</span>` : ''}
         <button type="button" data-wish="${esc(p.id)}" aria-label="Save to wishlist" class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-white/90 hover:bg-white flex items-center justify-center text-noir">${heartSvg(isWished(p.id))}</button>
