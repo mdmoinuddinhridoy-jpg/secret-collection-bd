@@ -3175,5 +3175,43 @@
       "Stock": "10 per size (S to 4XL)"
     },
     "active": true
+  },
+  {
+    "id": "P07",
+    "name": "White Lace Corset Maxi Dress",
+    "category": "Party Wear",
+    "price": 8999,
+    "oldPrice": null,
+    "image": "68.jpg",
+    "images": [
+      "68.jpg",
+      "68-1.jpg",
+      "68-2.jpg",
+      "68-3.jpg",
+      "68-4.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "White"
+    ],
+    "description": "A floor-length white floral lace dress over a nude lining, with a sweetheart corset bust, eyelash lace trim and piped seams that shape the waist and hips. Thin adjustable straps and a back slit for easy walking. Made for parties, receptions and evening events.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Floral lace with nude lining",
+      "Care": "Hand wash cold, dry flat in shade",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
   }
 ]
