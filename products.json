@@ -3431,5 +3431,59 @@
       "Stock": "10 per size (S to 4XL)"
     },
     "active": true
+  },
+  {
+    "id": "N05",
+    "name": "Satin Lace Slit Nighty & Robe Set",
+    "category": "Nighty",
+    "price": 8999,
+    "oldPrice": null,
+    "image": "75.jpg",
+    "images": [
+      "75.jpg",
+      "75-1.jpg",
+      "75-2.jpg",
+      "75-3.jpg",
+      "75-4.jpg",
+      "75-5.jpg",
+      "75-6.jpg",
+      "75-7.jpg",
+      "75-8.jpg",
+      "75-9.jpg",
+      "75-10.jpg",
+      "75-11.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "White",
+      "Navy",
+      "Maroon"
+    ],
+    "colorImages": {
+      "White": "75.jpg",
+      "Navy": "75-4.jpg",
+      "Maroon": "75-8.jpg"
+    },
+    "description": "A soft satin nighty with floral lace at the neckline, a lace-trimmed side slit and a crossed open back, paired with a long-sleeve satin robe with lace cuffs and a tie belt. Comes in White, Navy and Maroon. Pick a colour to see its photos.",
+    "badge": "New",
+    "details": {
+      "Set includes": "Nighty and robe",
+      "Fabric": "Satin with floral lace",
+      "Neckline": "V-neck with halter straps that cross at the back",
+      "Care": "Hand wash cold, dry in shade, cool iron",
+      "Stock": "10 per size (S to 4XL) in each colour"
+    },
+    "active": true
   }
 ]

@@ -969,6 +969,9 @@
         images: [...new Set([imagePath(serial, String(i + 1)),
           ...(Array.isArray(raw.images) ? raw.images : list(String(raw.images || ''))).map(x => imagePath(String(x))).filter(Boolean)])],
         hoverImage: raw.hoverImage ? imagePath(String(raw.hoverImage)) : '',
+        // optional { "Navy": "75-4.jpg" }: picking that colour shows that photo
+        colorImages: raw.colorImages && typeof raw.colorImages === 'object' && !Array.isArray(raw.colorImages)
+          ? Object.fromEntries(Object.entries(raw.colorImages).map(([c, f]) => [String(c), imagePath(String(f))])) : {},
         tags: [...new Set(tags)],
         sizes: list(pickCol(row, COLS.sizes)).length ? list(pickCol(row, COLS.sizes)) : CONFIG.sizes,
         colors: list(pickCol(row, COLS.colors)).length ? list(pickCol(row, COLS.colors)) : CONFIG.colors,
@@ -1199,6 +1202,7 @@
     pv.size = prev && avail.includes(prev.size) ? prev.size : (avail[0] || p.sizes[0]);
     pv.color = prev && p.colors.includes(prev.color) ? prev.color : p.colors[0];
     pv.qty = prev ? prev.qty : 1; pvIndex = 0;
+    pv.colorImg = Object.fromEntries(Object.entries(p.colorImages || {}).map(([c, f]) => [c, p.images.indexOf(f)]).filter(([, k]) => k >= 0));
     document.title = `${p.name} | Secret Collection BD`;
     $('pvCrumbCat').textContent = p.category;
     $('pvCrumbCat').dataset.cat = p.category;
@@ -1333,6 +1337,12 @@
     if (e.key === 'ArrowLeft') pvGo(pvIndex - 1);
   });
 
+  document.addEventListener('change', e => {
+    const sel = e.target.closest && e.target.closest('[data-color]'); if (!sel) return;
+    const card = sel.closest('[data-pid]'), p = card && findP(card.dataset.pid);
+    const f = p && p.colorImages && p.colorImages[sel.value], img = f && card.querySelector('.img-main');
+    if (img) { img.src = f; img.style.display = ''; }
+  });
   function pvSelect(kind, val) {
     pv[kind] = val;
     const box = kind === 'size' ? 'pvSizes' : 'pvColors';
@@ -1343,6 +1353,7 @@
     });
     $(kind === 'size' ? 'pvSizeLbl' : 'pvColorLbl').textContent = val;
     updateSticky();
+    if (kind === 'color' && pv.colorImg && pv.colorImg[val] >= 0) pvGo(pv.colorImg[val]);
   }
 
   /* ---------- Instagram (real post previews via Instagram's official embed) ---------- */
@@ -4190,6 +4201,10 @@
       description: $('pmDesc').value.trim(), badge: $('pmBadge').value,
       details, active: $('pmActive').value === 'yes'
     };
+    if (E.orig && E.orig.colorImages && typeof E.orig.colorImages === 'object') {
+      const ci = Object.fromEntries(Object.entries(E.orig.colorImages).filter(([c, f]) => colors.includes(c) && targets.includes(String(f).replace(/^.*\//, ''))).map(([c, f]) => [c, String(f).replace(/^.*\//, '')]));
+      if (Object.keys(ci).length) product.colorImages = ci;
+    }
     const soldOut = selected('[data-pmsold]', 'data-pmsold').filter(x => sizes.includes(x));
     const setIds = $('pmSet').value.split(/[,\s]+/).map(x => x.trim().toUpperCase()).filter(x => x && x !== sku);
     if (soldOut.length) product.soldOut = soldOut;
