@@ -3485,5 +3485,41 @@
       "Stock": "10 per size (S to 4XL) in each colour"
     },
     "active": true
+  },
+  {
+    "id": "I01",
+    "name": "Red Sheer Lace Cami & Boyshort Set",
+    "category": "Intimate Wear",
+    "price": 5999,
+    "oldPrice": null,
+    "image": "76.jpg",
+    "images": [
+      "76.jpg",
+      "76-1.jpg",
+      "76-2.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Red"
+    ],
+    "description": "A two-piece set in soft red floral stretch lace: a scoop-neck cami with scalloped lace trim and matching high-cut boyshort briefs. Light, sheer and comfortable for special nights and everyday luxury.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Stretch floral lace",
+      "Care": "Hand wash cold, dry flat in shade",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
   }
 ]
