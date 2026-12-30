@@ -3285,5 +3285,151 @@
       "Stock": "10 per size (S to 4XL)"
     },
     "active": true
+  },
+  {
+    "id": "N01",
+    "name": "White Satin & Lace 6-Piece Nightwear Set",
+    "category": "Nighty",
+    "price": 14999,
+    "oldPrice": null,
+    "image": "72.jpg",
+    "images": [
+      "72.jpg",
+      "72-1.jpg",
+      "72-2.jpg",
+      "72-3.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "White"
+    ],
+    "description": "A complete bridal-style nightwear set in soft white satin with delicate lace. Includes a lace-cup slip nighty with cross-back straps, a lace satin cami top, a short satin wrap robe with lace cuffs, a long satin robe with lace shoulders and cuffs, satin shorts and satin pants. Perfect for a new bride, gifting or easy luxury every night.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Satin with floral lace",
+      "Care": "Hand wash cold, dry in shade, cool iron on reverse",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
+  },
+  {
+    "id": "N02",
+    "name": "Black Satin & Lace Nightwear Set",
+    "category": "Nighty",
+    "price": 8999,
+    "oldPrice": null,
+    "image": "73.jpg",
+    "images": [
+      "73.jpg",
+      "73-1.jpg",
+      "73-2.jpg",
+      "73-3.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "description": "An elegant black satin and lace nightwear set. Includes a long sheer lace robe, a lace cup slip with satin, a lace cami with satin shorts, and a satin drawstring robe jacket with lace cuffs and satin pants. Mix and match the pieces for lounging or a special night.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Satin with eyelash lace",
+      "Care": "Hand wash cold, dry in shade",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
+  },
+  {
+    "id": "N03",
+    "name": "Black Satin Lace Cross-Back Nighty",
+    "category": "Nighty",
+    "price": 5999,
+    "oldPrice": null,
+    "image": "74.jpg",
+    "images": [
+      "74.jpg",
+      "74-1.jpg",
+      "74-2.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "description": "A short black satin nighty with embroidered lace cups, sheer lace side panels and a scalloped lace hem. Thin adjustable straps cross at the open back for a flattering fit. Soft, smooth and comfortable to sleep in.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Satin with embroidered lace",
+      "Care": "Hand wash cold, dry in shade",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
+  },
+  {
+    "id": "N04",
+    "name": "Black Chiffon Lace Babydoll & Robe Set",
+    "category": "Nighty",
+    "price": 7999,
+    "oldPrice": null,
+    "image": "71.jpg",
+    "images": [
+      "71.jpg",
+      "71-1.jpg",
+      "71-2.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "Black"
+    ],
+    "description": "A sheer black chiffon babydoll with a lace cup bodice and flowing skirt, paired with a matching chiffon robe with lace trimmed sleeves and a tie belt. Light, airy and romantic for special nights.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Chiffon with floral lace",
+      "Care": "Hand wash cold, dry in shade",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
   }
 ]
