@@ -7019,11 +7019,6 @@
       "173-1.jpg",
       "173-2.jpg",
       "173-3.jpg",
-      "173-4.jpg",
-      "173-5.jpg",
-      "173-6.jpg",
-      "173-7.jpg",
-      "173-8.jpg",
       "173-9.jpg"
     ],
     "tags": [
@@ -10791,6 +10786,44 @@
     "badge": "New",
     "details": {
       "Fabric": "Stretch lace",
+      "Care": "Hand wash cold, dry flat in shade",
+      "Stock": "10 per size (S to 4XL)"
+    },
+    "active": true
+  },
+  {
+    "id": "L99",
+    "name": "White Bra & Mini Skirt Lingerie Set",
+    "category": "Lingerie",
+    "price": 5499,
+    "oldPrice": null,
+    "image": "173-4.jpg",
+    "images": [
+      "173-4.jpg",
+      "173-5.jpg",
+      "173-6.jpg",
+      "173-7.jpg",
+      "173-8.jpg"
+    ],
+    "tags": [
+      "exclusive"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL",
+      "3XL",
+      "4XL"
+    ],
+    "colors": [
+      "White"
+    ],
+    "description": "White Bra & Mini Skirt Lingerie Set in white, a soft bra with a matching fitted mini skirt. Made for special nights and date nights, from Secret Collection BD's premium edit.",
+    "badge": "New",
+    "details": {
+      "Fabric": "Soft stretch fabric",
       "Care": "Hand wash cold, dry flat in shade",
       "Stock": "10 per size (S to 4XL)"
     },
