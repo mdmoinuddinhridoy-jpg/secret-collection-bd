@@ -21,3 +21,8 @@
 # Site styles: re-checked every visit but tiny thanks to the browser cache
 /styles.css
   Cache-Control: public, max-age=3600, must-revalidate
+
+# Product videos: file names never change, so browsers and Cloudflare keep them for a year
+/videos/*
+  Cache-Control: public, max-age=31536000, immutable
+  Accept-Ranges: bytes

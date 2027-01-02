@@ -957,7 +957,7 @@
       const tags = list(pickCol(row, COLS.tag).toLowerCase());
       ['exclusive', 'popular', 'recommended'].forEach(t => { if (raw[t] === true) tags.push(t); });
       if (raw.featured === true) tags.push('exclusive');
-      const known = [...Object.values(COLS).flat(), 'soldout', 'set'];
+      const known = [...Object.values(COLS).flat(), 'soldout', 'set', 'video', 'poster'];
       return {
         id: String(id),
         name,
@@ -969,6 +969,9 @@
         images: [...new Set([imagePath(serial, String(i + 1)),
           ...(Array.isArray(raw.images) ? raw.images : list(String(raw.images || ''))).map(x => imagePath(String(x))).filter(Boolean)])],
         hoverImage: raw.hoverImage ? imagePath(String(raw.hoverImage)) : '',
+        // optional product video (full URL); shown as the 3rd item in the product page gallery
+        video: raw.video ? String(raw.video) : '',
+        poster: raw.poster ? imagePath(String(raw.poster)) : '',
         // optional { "Navy": "75-4.jpg" }: picking that colour shows that photo
         colorImages: raw.colorImages && typeof raw.colorImages === 'object' && !Array.isArray(raw.colorImages)
           ? Object.fromEntries(Object.entries(raw.colorImages).map(([c, f]) => [String(c), imagePath(String(f))])) : {},
@@ -1227,17 +1230,19 @@
           <!-- Gallery: swipe / arrows / thumbnails -->
           <div id="pvMain" class="group relative aspect-[3/4] img-ph overflow-hidden select-none touch-pan-y">
             <div id="pvTrack" class="absolute inset-0 flex transition-transform duration-500 ease-out">
-              ${p.images.map((src, k) => `<div class="relative w-full h-full shrink-0"><img src="${esc(src)}" alt="${esc(p.name)} photo ${k + 1}" ${k ? 'loading="lazy"' : ''} draggable="false" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" /></div>`).join('')}
+              ${pvMedia(p).map((m, k) => m.video
+                ? `<div class="relative w-full h-full shrink-0 bg-black"><video data-pvvideo data-src="${esc(m.video)}" ${m.poster ? `poster="${esc(m.poster)}"` : ''} muted loop playsinline preload="none" aria-label="${esc(p.name)} video" class="absolute inset-0 w-full h-full object-cover"></video></div>`
+                : `<div class="relative w-full h-full shrink-0"><img src="${esc(m.src)}" alt="${esc(p.name)} photo ${k + 1}" ${k ? 'loading="lazy"' : ''} draggable="false" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" /></div>`).join('')}
             </div>
             ${p.badge ? `<span class="absolute top-4 left-4 bg-white text-noir text-[10px] tracking-[.18em] uppercase px-3 py-1">${esc(p.badge)}</span>` : ''}
-            ${p.images.length > 1 ? `
+            ${pvMedia(p).length > 1 ? `
               <button type="button" data-pvnav="-1" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white flex items-center justify-center sm:opacity-0 sm:group-hover:opacity-100 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" d="M15 5l-7 7 7 7"/></svg></button>
               <button type="button" data-pvnav="1" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white flex items-center justify-center sm:opacity-0 sm:group-hover:opacity-100 transition"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" d="M9 5l7 7-7 7"/></svg></button>
-              <span id="pvCount" class="absolute bottom-4 right-4 bg-white/90 text-[11px] tracking-[.12em] px-2.5 py-1">1 / ${p.images.length}</span>` : ''}
+              <span id="pvCount" class="absolute bottom-4 right-4 bg-white/90 text-[11px] tracking-[.12em] px-2.5 py-1">1 / ${pvMedia(p).length}</span>` : ''}
           </div>
-          ${p.images.length > 1 ? `
+          ${pvMedia(p).length > 1 ? `
             <div id="pvThumbs" class="flex gap-2 mt-3 overflow-x-auto snap-x pb-1 [scrollbar-width:thin]">
-              ${p.images.map((src, k) => `<button type="button" data-pvthumb="${k}" aria-label="Show photo ${k + 1}" class="relative w-16 sm:w-20 shrink-0 snap-start aspect-[3/4] img-ph overflow-hidden border ${k ? 'border-transparent opacity-60' : 'border-noir'} hover:opacity-100 transition"><img src="${esc(src)}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" /></button>`).join('')}
+              ${pvMedia(p).map((m, k) => `<button type="button" data-pvthumb="${k}" aria-label="${m.video ? 'Play video' : `Show photo ${k + 1}`}" class="relative w-16 sm:w-20 shrink-0 snap-start aspect-[3/4] img-ph overflow-hidden border ${k ? 'border-transparent opacity-60' : 'border-noir'} hover:opacity-100 transition"><img src="${esc(m.video ? (m.poster || p.image) : m.src)}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />${m.video ? `<span class="absolute inset-0 flex items-center justify-center"><span class="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center"><svg class="w-3 h-3 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span>` : ''}</button>`).join('')}
             </div>` : ''}
         </div>
 
@@ -1308,15 +1313,26 @@
     if (set.length) renderGrid($('pvSet'), set, false, false);
     setupStickyBuy(p);
     if (!keep) track('view', p);
-    if (prev) { if ($('pvQty')) $('pvQty').textContent = pv.qty; if (prev.i && prev.i < p.images.length) pvGo(prev.i); }
+    if (prev) { if ($('pvQty')) $('pvQty').textContent = pv.qty; if (prev.i && prev.i < pvMedia(p).length) pvGo(prev.i); }
   }
 
+  // gallery items: photos, with the product video (if any) as the 3rd item
+  function pvMedia(p) {
+    const m = p.images.map(src => ({ src }));
+    if (p.video) m.splice(Math.min(2, m.length), 0, { video: p.video, poster: p.poster || p.images[0] || '' });
+    return m;
+  }
   let pvIndex = 0;
   function pvGo(i) {
     const track = $('pvTrack'); if (!track) return;
     const n = track.children.length;
     pvIndex = (i + n) % n;
     track.style.transform = `translateX(-${pvIndex * 100}%)`;
+    // the video loads only when its slide is shown, and pauses when the buyer moves on
+    [...track.children].forEach((slide, k) => {
+      const v = slide.querySelector('[data-pvvideo]'); if (!v) return;
+      if (k === pvIndex) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+    });
     if ($('pvCount')) $('pvCount').textContent = `${pvIndex + 1} / ${n}`;
     document.querySelectorAll('[data-pvthumb]').forEach((b, k) => {
       b.classList.toggle('border-noir', k === pvIndex); b.classList.toggle('border-transparent', k !== pvIndex); b.classList.toggle('opacity-60', k !== pvIndex);
